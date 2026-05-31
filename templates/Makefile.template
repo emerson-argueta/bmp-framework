@@ -1,0 +1,23 @@
+.PHONY: dev serve deploy
+
+# Override on the command line: make deploy PROXY_BASE_URL=https://your-proxy.example.com
+PROXY_BASE_URL ?= https://your-proxy.example.com
+APP_NAME       ?= My App
+CF_PROJECT     ?= my-app
+BMP_VERSION    ?= v1
+
+# Run the app locally
+dev:
+	APP_NAME="$(APP_NAME)" PROXY_BASE_URL="$(PROXY_BASE_URL)" \
+	  npx bmp-serve --public public --port 3200
+
+serve: dev
+
+# Deploy client/public to Cloudflare Pages
+# Substitutes PROXY_BASE_URL into auth.html before uploading.
+deploy:
+	@tmp=$$(mktemp -d) && \
+	cp -r public/. $$tmp && \
+	sed -i '' 's|__PROXY_BASE_URL__|$(PROXY_BASE_URL)|g' $$tmp/auth.html && \
+	wrangler pages deploy $$tmp --project-name $(CF_PROJECT) --branch main && \
+	rm -rf $$tmp

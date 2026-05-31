@@ -1,0 +1,26 @@
+{
+  "name": "bmp-framework",
+  "version": "0.1.0",
+  "description": "Framework for local-first apps with browser-metered-proxy backends",
+  "type": "module",
+  "bin": {
+    "bmp-serve": "./bin/serve.mjs"
+  },
+  "files": [
+    "bin/",
+    "templates/",
+    "public/v1/"
+  ],
+  "keywords": [
+    "local-first",
+    "sqlite",
+    "wasm",
+    "browser-metered-proxy",
+    "opfs"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/emerson-argueta/bmp-framework"
+  }
+}
