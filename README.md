@@ -44,22 +44,39 @@ https://bmp-framework.pages.dev/v1/<module>.js
 </script>
 ```
 
-### 2. Copy the same-origin stubs
+### 2. Scaffold static files with `bmp-init`
 
-Workers and service workers must be same-origin. Copy the stubs and replace `BMP_VERSION` with the version you want to pin:
+Run this once in your project root after installing dependencies:
 
+```bash
+npx bmp-init
 ```
-templates/db-worker-stub.js  →  public/js/db-worker.js
-templates/sw-stub.js         →  public/sw.js
-```
+
+This copies into your `public/` directory:
+
+| Source | Destination |
+|---|---|
+| `@sqlite.org/sqlite-wasm/dist/*` | `public/sqlite/` |
+| `templates/db-worker-stub.js` | `public/js/db-worker.js` |
+| `templates/sw-stub.js` | `public/sw.js` |
+
+SQLite WASM files must be served from your own origin (required for COOP/COEP headers). The worker and service worker stubs must also be same-origin — they delegate all logic to the CDN-hosted core.
+
+`bmp-init` is safe to re-run; it skips any file that already exists.
+
+**Options:**
+
+| Flag | Default | Description |
+|---|---|---|
+| `--public <dir>` | `public` | Path to your static files directory |
+| `--version <v>` | `v1` | CDN version pinned in the stubs |
+| `--makefile` | off | Also copy `Makefile.template` → `Makefile` |
+
+After running, edit `public/sw.js` to set your app's `cacheName` and `precache` list.
 
 ### 3. Use the Makefile template
 
-```
-templates/Makefile.template  →  Makefile
-```
-
-Set `APP_NAME`, `CF_PROJECT`, and `PROXY_BASE_URL` at the top, then:
+With `--makefile` (or manually copying `templates/Makefile.template` → `Makefile`), set `APP_NAME`, `CF_PROJECT`, and `PROXY_BASE_URL` at the top, then:
 
 ```bash
 make dev      # local dev server on :3200

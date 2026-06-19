@@ -4,7 +4,8 @@
   "description": "Framework for local-first apps with browser-metered-proxy backends",
   "type": "module",
   "bin": {
-    "bmp-serve": "./bin/serve.mjs"
+    "bmp-serve": "./bin/serve.mjs",
+    "bmp-init":  "./bin/init.mjs"
   },
   "files": [
     "bin/",
